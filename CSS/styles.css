@@ -137,13 +137,6 @@ h2 {
     margin-top: 0.5rem;
 }
 
-/* Adaptación para celulares */
-@media (max-width: 600px) {
-    .campo-fila {
-        flex-direction: column;
-    }
-}
-
 /* ===== PASO 5: Imágenes fluidas ===== */
 img {
     max-width: 100%;
@@ -403,54 +396,6 @@ footer .p-footer {
     padding-top: 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     font-size: 0.85rem;
-}
-
-/* ===== PASO 12: Tablet (768px en adelante) ===== */
-@media (min-width: 768px) {
-    .header_contenido {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-    }
-
-    .header nav {
-        width: auto;
-    }
-
-    .nav_lista {
-        display: flex;
-        flex-direction: row;
-        gap: 0.25rem;
-        padding-top: 0;
-    }
-
-    .nav_lista a {
-        padding: 0.5rem 0.75rem;
-    }
-
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
-    .tarjetas {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .contacto_grid {
-        flex-direction: row;
-    }
-
-    .contacto_bloque {
-        flex: 1;
-    }
-
-    .menu-boton {
-        display: none;
-    }
-
-    .grid-footer {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* ===== Encabezado directo (<header>) y calendario ===== */
@@ -1088,16 +1033,51 @@ tbody tr:hover {
     color: #475569;
 }
 
-@media (max-width: 800px) {
-    .cal-contenedor {
-        flex-direction: column;
-        padding: 0 12px;
+/* ===== PASO 12: Tablet (768px en adelante) ===== */
+@media (min-width: 768px) {
+    .header_contenido {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
     }
 
-    .columna-derecha,
-    .historial {
-        width: 100%;
-        flex: none;
+    .header nav {
+        width: auto;
+    }
+
+    .nav_lista {
+        display: flex;
+        flex-direction: row;
+        gap: 0.25rem;
+        padding-top: 0;
+    }
+
+    .nav_lista a {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contacto_grid {
+        flex-direction: row;
+    }
+
+    .contacto_bloque {
+        flex: 1;
+    }
+
+    .menu-boton {
+        display: none;
+    }
+
+    .grid-footer {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -1126,6 +1106,17 @@ tbody tr:hover {
 }
 
 @media (max-width: 800px) {
+    .cal-contenedor {
+        flex-direction: column;
+        padding: 0 12px;
+    }
+
+    .columna-derecha,
+    .historial {
+        width: 100%;
+        flex: none;
+    }
+
     .header {
         padding: 15px 20px;
     }
@@ -1237,5 +1228,114 @@ tbody tr:hover {
 
     .tarjetas {
         grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .campo-fila {
+        flex-direction: column;
+    }
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    .header_contenido {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .menu-boton {
+        display: block;
+    }
+
+    /* Aseguramos que el <nav> sea visible para que .nav_lista controle la apertura */
+    .header_contenido nav,
+    .header nav {
+        display: block;
+        width: 100%;
+    }
+
+    /* Cerrado por defecto en celular */
+    .nav_lista {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #3f7564;
+    }
+
+    /* Abierto al activar la clase desde JavaScript */
+    .nav_lista.abierto,
+    .header_contenido nav.activo .nav_lista,
+    .header nav.activo .nav_lista {
+        display: flex;
+    }
+
+    .nav_lista a {
+        display: block;
+        padding: 8px 10px;
+    }
+
+    .nav_destacado {
+        text-align: center;
+    }
+
+    .contenedor,
+    .cal-contenedor {
+        flex-direction: column;
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .columna-derecha,
+    .historial,
+    .calendario,
+    .panel {
+        width: 100%;
+        flex: none;
+    }
+
+    .anio {
+        font-size: 40px;
+    }
+
+    .anillo {
+        width: 26px;
+        height: 26px;
+        border-width: 5px;
+    }
+
+    .cal-cuerpo {
+        padding: 12px 10px 16px;
+    }
+
+    .dias-semana,
+    .cuadricula {
+        grid-template-columns: 26px repeat(7, 1fr);
+    }
+
+    .dias-semana {
+        font-size: 13px;
+    }
+
+    .dia {
+        min-height: 46px;
+        font-size: 16px;
+        margin: 0 1px;
+    }
+
+    .punto {
+        width: 6px;
+        height: 6px;
+    }
+
+    footer {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
     }
 }

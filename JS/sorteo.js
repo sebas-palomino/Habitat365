@@ -1,3 +1,14 @@
+const boton = document.querySelector(".menu-boton")
+const lista = document.querySelector(".nav_lista")
+
+boton.addEventListener("click", () => {
+    lista.classList.toggle("abierto")
+})
+
+lista.querySelectorAll("a").forEach(enlace => {
+    enlace.addEventListener("click", () => lista.classList.remove("abierto"))
+})
+
 // Obtiene el campo de texto del apartamento desde el HTML mediante su id "apto"
 let campoApto = document.getElementById("apto")
 // Obtiene el campo de texto de la placa del vehículo desde el HTML mediante su id "placa"
